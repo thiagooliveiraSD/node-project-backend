@@ -1,12 +1,24 @@
-import { createServer } from 'node:http';
+import { fastify } from "fastify";
+import { routes } from "./routes/routes.js";
+import { pool } from "./database/conn.js";
 
-const server = createServer((request, response) => {
+const server = fastify();
 
-    response.write('Servidor funcionando!');
-    return response.end();
+server.listen({ port: 3333 });
+
+server.get(routes.get, async () => {
+
+    const sql = await pool.query(
+        'SELECT * FROM usuario'
+    );
     
-});
+    const row = sql.rows;
+    const nome = row[0].nome;
 
-server.listen(3333, () => {
-    console.log('Servidor rodando em http://localhost:3333');
+    return row
+
+})
+
+server.get(routes.post, () => {
+    return 'Parâmetro POST'
 });
