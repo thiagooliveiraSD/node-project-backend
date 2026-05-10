@@ -1,14 +1,17 @@
-import { fastify } from "fastify";
-
-import userRoutes from './routes/userRoutes.js';
-import authRoutes from './routes/authRoutes.js';
 import 'dotenv/config';
 
-const server = fastify();
+import { app } from './app.js';
 
-await server.register(userRoutes);
-await server.register(authRoutes);
+try {
 
-await server.listen({
-    port: 3333
-});
+    await app.listen({
+        port: process.env.PORT || 3333
+    });
+
+
+} catch (err) {
+
+    console.log(err);
+
+    process.exit(1);
+}
