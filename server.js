@@ -1,24 +1,14 @@
 import { fastify } from "fastify";
-import { routes } from "./routes/routes.js";
-import { pool } from "./database/conn.js";
+
+import userRoutes from './routes/userRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import 'dotenv/config';
 
 const server = fastify();
 
-server.listen({ port: 3333 });
+await server.register(userRoutes);
+await server.register(authRoutes);
 
-server.get(routes.get, async () => {
-
-    const sql = await pool.query(
-        'SELECT * FROM usuario'
-    );
-    
-    const row = sql.rows;
-    const nome = row[0].nome;
-
-    return row
-
-})
-
-server.get(routes.post, () => {
-    return 'Parâmetro POST'
+await server.listen({
+    port: 3333
 });

@@ -1,6 +1,22 @@
+# Backend Node.js
+
+Backend desenvolvido com Node.js, Fastify e PostgreSQL.
+
+## Technologies
+
+- Node.js
+- Fastify
+- PostgreSQL
+
+## Requirements
+
+- LTS Node.js version
+- LTS npm version
+- PostgreSQL
+
 ## Install
 
-> Install dependencies:
+Clone the repository:
 
-npm install fastify
-npm install fastify pg
+```bash
+git clone <repository-url>
