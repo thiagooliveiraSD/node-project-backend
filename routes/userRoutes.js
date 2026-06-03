@@ -1,12 +1,5 @@
-import { getUsers } from '../models/UserModel.js';
+import { getUsersController } from '../controllers/userController.js';
 
-async function userRoutes(server, options) {
-
-    server.get('/home', async () => {
-
-        return await getUsers();
-
-    });
+export default async function userRoutes(server) {
+  server.get('/home', getUsersController);
 }
-
-export default userRoutes;

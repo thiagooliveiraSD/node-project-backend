@@ -1,14 +1,6 @@
-import { login } from '../models/UserModel.js';
+import { loginController } from '../controllers/authController.js';
 
-async function authRoutes(server, options) {
+export default async function authRoutes(server) {
+  server.post('/login', loginController);
 
-    server.post('/login', async (request, reply) => {
-
-        const { email, senha } = request.body;
-
-        return await login(email, senha);
-
-    });
 }
-
-export default authRoutes;
