@@ -1,7 +1,11 @@
+import { login, register } from "../models/AuthModel.js";
 
-import { login } from '../models/UserModel.js';
-
-export async function loginController(request, reply) {
+export async function loginController(request, response) {
   const { email, password } = request.body;
   return await login(email, password);
+}
+
+export async function registerController(request, response) {
+  const { name, email, password } = request.body;
+  return await register(name, email, password);
 }
