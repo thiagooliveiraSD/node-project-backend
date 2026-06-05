@@ -1,4 +1,4 @@
-import { login, register } from "../models/AuthModel.js";
+import { login, register } from "../../models/auth/AuthModel.js";
 
 export async function loginController(request, response) {
   const { email, password } = request.body;

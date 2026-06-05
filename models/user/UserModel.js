@@ -1,4 +1,4 @@
-import { pool } from '../database/conn.js';
+import { pool } from '../../database/conn.js';
 
 export async function getUsers() {
 
