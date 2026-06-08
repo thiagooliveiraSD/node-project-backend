@@ -4,7 +4,7 @@ export default async function systemLogProcess(route, message = "", status, meth
   try {
 
     const sql = await pool.query(
-      "INSERT INTO log_processamento (rota, mensagem, status, metodo) VALUES ($1, $2, $3, $4)",
+      "INSERT INTO log_processamento (rota, mensagem, status, metodo, data) VALUES ($1, $2, $3, $4, NOW())",
       [route, message, status, method],
     );
 
