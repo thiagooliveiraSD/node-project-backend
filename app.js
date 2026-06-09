@@ -15,7 +15,6 @@ const __dirname = path.dirname(__filename);
 
 await app.register(fastifyStatic, {
   root: path.join(__dirname, '../frontend'),
-  index: ['screens/login.html']
 });
 
 await app.register(routes);

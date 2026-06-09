@@ -2,5 +2,5 @@ import { loginController, registerController } from '../controllers/auth/authCon
 
 export default async function authRoutes(server) {
   server.post('/login', loginController);
-  server.post('/register', registerController)
+  server.post('/register', registerController);
 }

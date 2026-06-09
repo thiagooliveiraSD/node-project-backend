@@ -1,5 +1,7 @@
-import { getUsersController } from '../controllers/user/userController.js';
+import { getUsersController, deleteUserController, editUserController } from '../controllers/user/userController.js';
 
 export default async function userRoutes(server) {
-  server.get('/get', getUsersController);
+  server.get('/', getUsersController);
+  server.put('/:id', editUserController);
+  server.delete('/:id', deleteUserController);
 }
