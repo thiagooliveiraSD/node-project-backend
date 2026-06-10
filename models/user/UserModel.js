@@ -1,29 +1,32 @@
 import { pool } from "../../database/conn.js";
-import systemLogProcess from "../log/SystemLogProcessModel.js";
+import systemLogProcess from "../log/SystemLogModel.js";
 
 const usersRoute = "/users";
 
-export async function getUsers() {
+export async function getUsers(user) {
   try {
     const result = await pool.query("SELECT * FROM usuario ORDER BY id");
 
-    const users = result.rows;
-
     await systemLogProcess(
       usersRoute,
-      "Usuários listados com sucesso.",
+      `Usuários listados pelo usuário de ID: ${user?.id}`,
       200,
       "GET",
-    );
+    ).catch(() => {});
 
     return {
       success: true,
-      users,
+      users: result.rows,
     };
   } catch (error) {
     console.log(error);
 
-    await systemLogProcess(usersRoute, error.message, 500, "GET");
+    await systemLogProcess(
+      usersRoute,
+      `Erro: ${error.message} - usuário ID: ${user?.id}`,
+      500,
+      "GET",
+    ).catch(() => {});
 
     return {
       success: false,
@@ -32,7 +35,7 @@ export async function getUsers() {
   }
 }
 
-export async function editUser(id, nome, email) {
+export async function editUser(id, nome, email, user) {
   try {
     const result = await pool.query(
       "UPDATE usuario SET nome = $1, email = $2 WHERE id = $3",
@@ -41,7 +44,7 @@ export async function editUser(id, nome, email) {
 
     await systemLogProcess(
       usersRoute,
-      "Usuário atualizado com sucesso.",
+      `Usuário ${id} atualizado por usuário ${user?.id}`,
       200,
       "PUT",
     ).catch(() => {});
@@ -53,9 +56,12 @@ export async function editUser(id, nome, email) {
   } catch (error) {
     console.error(error);
 
-    await systemLogProcess(usersRoute, error.message, 500, "PUT").catch(
-      () => {},
-    );
+    await systemLogProcess(
+      usersRoute,
+      `Erro ao editar: ${error.message} - usuário ${user?.id}`,
+      500,
+      "PUT",
+    ).catch(() => {});
 
     return {
       success: false,
@@ -64,13 +70,13 @@ export async function editUser(id, nome, email) {
   }
 }
 
-export async function deleteUser(id) {
+export async function deleteUser(id, user) {
   try {
     const result = await pool.query("DELETE FROM usuario WHERE id = $1", [id]);
 
     await systemLogProcess(
       usersRoute,
-      "Usuário deletado com sucesso.",
+      `Usuário ${id} deletado por usuário ${user?.id}`,
       200,
       "DELETE",
     ).catch(() => {});
@@ -81,9 +87,13 @@ export async function deleteUser(id) {
     };
   } catch (error) {
     console.error(error);
-    await systemLogProcess(usersRoute, error.message, 500, "DELETE").catch(
-      () => {},
-    );
+
+    await systemLogProcess(
+      usersRoute,
+      `Erro ao deletar: ${error.message} - usuário ${user?.id}`,
+      500,
+      "DELETE",
+    ).catch(() => {});
 
     return {
       success: false,

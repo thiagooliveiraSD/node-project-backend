@@ -1,5 +1,5 @@
 import { pool } from "../../database/conn.js";
-import systemLogProcess from "../log/SystemLogProcessModel.js";
+import systemLogProcess from "../log/SystemLogModel.js";
 import bcrypt from "bcryptjs";
 
 const authRoute = "/auth";
@@ -31,10 +31,21 @@ export async function login(email, password) {
         [user.email],
       );
 
-      await systemLogProcess(authRoute, "Login realizado", 200, "POST");
+      await systemLogProcess(
+        authRoute,
+        `Login realizado pelo usuário ${user.id}`,
+        200,
+        "POST",
+      );
 
       return {
         success: true,
+
+        user: {
+          id: user.id,
+          email: user.email,
+          nome: user.nome,
+        },
       };
     } else {
       const message = "Email ou senha inválido.";

@@ -1,6 +1,6 @@
 
 import { fastify } from "fastify";
-import routes from './core/routes.js';
+import routes from "./routes/index.js";
 import fastifyStatic from '@fastify/static';
 
 import path from 'node:path';

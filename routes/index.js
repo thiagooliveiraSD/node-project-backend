@@ -1,6 +1,6 @@
 
-import userRoutes from '../routes/userRoutes.js';
-import authRoutes from '../routes/authRoutes.js';
+import userRoutes from './userRoutes.js';
+import authRoutes from './authRoutes.js';
 
 export default async function routes(app) {
   app.register(userRoutes, { prefix: '/users' });
