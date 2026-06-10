@@ -89,9 +89,15 @@ CREATE TABLE public.log_processamento (
 ```
 ## 🛠️ Instalação
 
-Clone o repositório:
+Clone o repositório utilizando uma das opções abaixo:
 
-git clone <repository-url>
+**Via SSH:**
+
+git clone git@github.com:thiagooliveiraSD/node-project-backend.git
+
+**Via HTTPS:**
+
+git clone https://github.com/thiagooliveiraSD/node-project-backend
 
 ## ⚙️ Configuração (.env)
 
